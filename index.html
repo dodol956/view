@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="국내 주식 차트와 최신 뉴스를 한곳에서 확인하는 STOCK AI">
+<title>STOCK AI | Korea Market Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080e18;--panel:#101a2a;--panel2:#142238;--line:#24334a;--muted:#91a0b5;--text:#eef4fc;--blue:#82aaff;--mint:#55d6ad;--red:#ff788b;--gold:#f2c875;--r:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#1c3557 0,transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans","Noto Sans KR",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:22px 26px 50px}
+header{height:52px;display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{height:42px;width:42px;border-radius:14px;background:linear-gradient(145deg,#8bb3ff,#496fd5);display:grid;place-items:center;color:#081326;font-size:21px;font-weight:800;box-shadow:0 8px 24px #557ee655}.brand b{font-size:18px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}.right{display:flex;gap:10px;align-items:center}.date{color:var(--muted);font-size:11px}.status{border:1px solid #245544;background:#102a26;color:#80e5bf;border-radius:30px;padding:8px 11px;font-size:10px;font-weight:700}.pulse{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--mint)}
+.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:9px 0 7px}.hero p{margin:0;color:var(--muted);font-size:12px}.updated{font-size:10px;color:var(--muted)}
+.marketbar{display:flex;gap:8px;margin-bottom:14px}.tab,.chip{border:1px solid var(--line);background:#101c2c;color:#aebed2;border-radius:10px;padding:9px 14px;font-size:11px}.tab.active{background:#213755;border-color:#4e70a3;color:#f2f6ff}.indices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.indexcard,.card{background:linear-gradient(145deg,#121f32,#0e1827);border:1px solid var(--line);border-radius:var(--r)}.indexcard{padding:16px}.indexcard label{color:var(--muted);font-size:11px}.indexcard strong{display:block;font-size:20px;margin:8px 0 4px}.indexcard small{color:var(--muted);font-size:10px}
+.card{padding:18px;margin-bottom:15px;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.head h2{font-size:14px;margin:0}.hint{color:var(--muted);font-size:10px}.chart-open{color:#9dbbff;text-decoration:none;font-size:10px;border:1px solid #2a3d59;padding:7px 9px;border-radius:8px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:15px}.search{display:flex;gap:8px;margin-bottom:12px}.search input{flex:1;min-width:0;background:#0a1422;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}.search input:focus{border-color:#7199e9}.primary{border:0;border-radius:11px;padding:0 17px;background:#84aaff;color:#091529;font-weight:800}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.chip{padding:7px 10px;font-size:10px}.stocklist{display:flex;flex-direction:column}.stock{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid #202d40;cursor:pointer}.stock:last-child{border:0}.stock:hover .name{color:var(--blue)}.name{font-size:12px;font-weight:700}.code{font-size:10px;color:var(--muted);margin-top:4px}.price{text-align:right;font-size:12px;font-weight:700}.pct{text-align:right;font-size:10px;margin-top:4px}.watch{background:#17263b;border:1px solid var(--line);color:#b8c6d9;border-radius:8px;padding:7px 9px;font-size:10px}.watch.saved{color:var(--gold);border-color:#66552f}
+.chartbox{height:440px;overflow:hidden;border-radius:12px;background:#0b1523;position:relative;isolation:isolate}.chartbox .tradingview-widget-container,.chartbox .tradingview-widget-container__widget{height:100%;width:100%}.chartbox iframe{border:0!important}.chartfallback{padding:18px;color:var(--muted);font-size:12px;line-height:1.8}
+.news{min-height:230px}.newsitem{padding:12px 0;border-bottom:1px solid #202d40}.newsitem:last-child{border:0}.meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:9px;margin-bottom:6px;flex-wrap:wrap}.tag{border-radius:5px;padding:3px 6px;font-size:9px;font-weight:800}.good{background:#12382e;color:#70e0b5}.bad{background:#40232d;color:#ff98a7}.neutral{background:#1c2c43;color:#a9c3f6}.headline{font-size:11px;line-height:1.65;color:#e6edf7;text-decoration:none}.headline:hover{color:var(--blue)}.empty{padding:24px 8px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}.sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sources a{color:#9dbbff;text-decoration:none;font-size:10px;border:1px solid #2a3d59;padding:7px 9px;border-radius:8px}.brief{background:#0b1625;border:1px solid #2a3c57;border-radius:13px;padding:15px}.score{font-size:25px;font-weight:800}.meter{height:6px;background:#26344a;border-radius:9px;margin:12px 0;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,#7299ee,#55d6ad)}.brieftext{font-size:11px;color:#c4d0df;line-height:1.8}.notice{font-size:9px;color:#78889d;line-height:1.7;margin-top:12px}.footer{text-align:center;color:#68788e;font-size:9px;line-height:1.8;margin-top:24px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#edf3ff;color:#101b2d;border-radius:10px;padding:10px 15px;font-size:11px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:760px){.app{padding:16px 13px 36px}header{margin-bottom:23px}.date{display:none}.hero{display:block}.updated{display:block;margin-top:12px}.indices{gap:7px}.indexcard{padding:12px}.indexcard strong{font-size:16px}.layout{grid-template-columns:1fr;gap:0}.card{padding:15px}.chartbox{height:390px}.stock{gap:7px}.watch{padding:7px}.tab{padding:8px 11px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="logo">S</div><div><b>STOCK AI</b><small>KOREA MARKET INTELLIGENCE</small></div></div><div class="right"><span class="date" id="date"></span><span class="status"><i class="pulse"></i>LIVE DATA LINKS</span></div></header>
+<section class="hero"><div><div class="eyebrow">KOREA MARKET · AI INSIGHT</div><h1>시장의 흐름을 먼저 읽다.</h1><p>국내 주식 차트와 최신 뉴스를 한 화면에서 확인하세요.</p></div><span class="updated" id="refreshTime">데이터 연결 확인 중</span></section>
+<div class="marketbar"><button class="tab active" data-market="ALL">전체</button><button class="tab" data-market="KOSPI">KOSPI</button><button class="tab" data-market="KOSDAQ">KOSDAQ</button></div>
+<section class="indices">
+<div class="indexcard"><label>KOSPI 지수 차트</label><strong>TradingView</strong><small>실시간/지연 데이터는 공급자 기준</small></div>
+<div class="indexcard"><label>KOSDAQ 지수 차트</label><strong>TradingView</strong><small>실시간/지연 데이터는 공급자 기준</small></div>
+<div class="indexcard"><label>서비스 상태</label><strong id="connectionState">연결 확인 중</strong><small id="connectionDetail">차트와 뉴스 외부 서비스 확인</small></div>
+</section>
+<section class="card"><div class="head"><h2>국내 시장 지수</h2><a class="chart-open" href="https://www.tradingview.com/chart/?symbol=KRX%3AKOSPI" target="_blank" rel="noopener">차트 별도 열기 ↗</a></div><div class="chartbox" id="indexChart"></div></section>
+<div class="layout"><div>
+<section class="card"><div class="head"><h2>종목 탐색</h2><span class="hint">KOSPI · KOSDAQ</span></div><div class="search"><input id="query" placeholder="종목명 또는 종목코드 검색"><button class="primary" id="searchBtn">검색</button></div><div class="chips"><button class="chip" data-code="005930">삼성전자</button><button class="chip" data-code="000660">SK하이닉스</button><button class="chip" data-code="035420">NAVER</button><button class="chip" data-code="005380">현대차</button><button class="chip" data-code="373220">LG에너지솔루션</button></div><div class="stocklist" id="stocks"></div></section>
+<section class="card"><div class="head"><h2 id="chartTitle">삼성전자 주가 차트</h2><a class="chart-open" id="openStockChart" href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" rel="noopener">차트 별도 열기 ↗</a></div><div class="chartbox" id="stockChart"></div></section>
+</div><div>
+<section class="card"><div class="head"><h2>뉴스 흐름 브리핑</h2><span class="tag neutral">HEADLINE SIGNAL</span></div><div class="brief"><div class="hint">수집된 뉴스 제목 기준 참고 지표</div><div class="score" id="score">분석 대기</div><div class="meter"><span id="meter" style="width:50%"></span></div><div class="brieftext" id="briefText">뉴스를 불러오면 호재·악재 키워드 분포를 요약합니다.</div></div><div class="notice">제목 키워드 기반 참고용 분류이며 기사 맥락을 이해하는 생성형 AI 분석은 아닙니다.</div></section>
+<section class="card"><div class="head"><h2>국내 증시 최신 뉴스</h2><span class="hint" id="newsStatus">뉴스 불러오는 중</span></div><div class="news" id="news"><div class="empty">최신 뉴스를 불러오고 있습니다…</div></div><div class="sources"><a target="_blank" rel="noopener" href="https://news.google.com/search?q=%ED%95%9C%EA%B5%AD%20%EC%A6%9D%EC%8B%9C&hl=ko&gl=KR&ceid=KR%3Ako">Google 뉴스 전체 보기 ↗</a><a target="_blank" rel="noopener" href="https://finance.naver.com/news/">네이버 금융 뉴스 ↗</a><a target="_blank" rel="noopener" href="https://dart.fss.or.kr/">DART 공시 ↗</a></div></section>
+<section class="card"><div class="head"><h2>관심 종목</h2><span class="hint">이 기기에 저장</span></div><div class="stocklist" id="watch"><div class="empty">관심 종목을 추가해 보세요.</div></div></section>
+</div></div>
+<footer class="footer">STOCK AI · 정보 제공 및 학습용<br>외부 시세·뉴스 제공자의 장애, 지연, 이용 정책에 영향을 받습니다. 투자 판단을 대신하지 않습니다.</footer></main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const stocks=[
+{name:'삼성전자',code:'005930',market:'KOSPI',symbol:'KRX:005930'},
+{name:'SK하이닉스',code:'000660',market:'KOSPI',symbol:'KRX:000660'},
+{name:'LG에너지솔루션',code:'373220',market:'KOSPI',symbol:'KRX:373220'},
+{name:'현대차',code:'005380',market:'KOSPI',symbol:'KRX:005380'},
+{name:'NAVER',code:'035420',market:'KOSPI',symbol:'KRX:035420'},
+{name:'삼성바이오로직스',code:'207940',market:'KOSPI',symbol:'KRX:207940'},
+{name:'기아',code:'000270',market:'KOSPI',symbol:'KRX:000270'},
+{name:'셀트리온',code:'068270',market:'KOSPI',symbol:'KRX:068270'},
+{name:'카카오',code:'035720',market:'KOSPI',symbol:'KRX:035720'},
+{name:'한화에어로스페이스',code:'012450',market:'KOSPI',symbol:'KRX:012450'},
+{name:'에코프로',code:'086520',market:'KOSDAQ',symbol:'KRX:086520'},
+{name:'알테오젠',code:'196170',market:'KOSDAQ',symbol:'KRX:196170'},
+{name:'에코프로비엠',code:'247540',market:'KOSDAQ',symbol:'KRX:247540'},
+{name:'HLB',code:'028300',market:'KOSDAQ',symbol:'KRX:028300'},
+{name:'리가켐바이오',code:'141080',market:'KOSDAQ',symbol:'KRX:141080'}
+];
+let market='ALL',selected=stocks[0],watch=readWatch();
+function readWatch(){try{return JSON.parse(localStorage.getItem('stockai-watch')||'[]')}catch{return []}}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderStocks(list=stocks.filter(s=>market==='ALL'||s.market===market)){
+$('stocks').innerHTML=list.length?list.map(s=>`<div class="stock" data-code="${s.code}"><div><div class="name">${safe(s.name)}</div><div class="code">${s.code} · ${s.market}</div></div><div class="price">차트 보기<div class="pct" style="color:var(--muted)">종목 선택</div></div><button class="watch ${watch.includes(s.code)?'saved':''}" data-watch="${s.code}">${watch.includes(s.code)?'★ 저장됨':'☆ 관심'}</button></div>`).join(''):'<div class="empty">검색 결과가 없습니다.</div>'}
+function chartWidget(target,symbol,height=420){
+ const el=$(target);
+ const tradingViewUrl='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol);
+ const embedUrl='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(symbol)+'&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=0B1523&theme=dark&style=1&timezone=Asia%2FSeoul&withdateranges=1&show_popup_button=1&locale=kr';
+ el.innerHTML='';
+ const frame=document.createElement('iframe');
+ frame.title='TradingView '+symbol+' 차트';
+ frame.src=embedUrl;
+ frame.loading='eager';
+ frame.referrerPolicy='no-referrer-when-downgrade';
+ frame.allow='clipboard-write; fullscreen';
+ frame.allowFullscreen=true;
+ frame.style.cssText='width:100%;height:100%;border:0;display:block;background:#0b1523;border-radius:12px';
+ const fallback=document.createElement('div');
+ fallback.className='chartfallback';
+ fallback.style.cssText='display:none;position:absolute;inset:0;background:#0b1523;align-items:center;justify-content:center;text-align:center;padding:22px;z-index:2';
+ fallback.innerHTML='<div><div style="font-size:30px;margin-bottom:10px">↗</div><b style="color:#eef4fc">차트 연결이 제한되고 있어요</b><p>현재 앱의 내장 브라우저에서 TradingView 표시가 차단됐을 수 있습니다.</p><a href="'+tradingViewUrl+'" target="_blank" rel="noopener" style="display:inline-block;background:#84aaff;color:#091529;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:800;margin-top:8px">TradingView에서 차트 열기 ↗</a><p style="font-size:10px;margin-top:14px">외부 차트 서비스의 접속 정책에 따라 표시 여부가 달라질 수 있습니다.</p></div>';
+ const timer=setTimeout(()=>{if(!frame.dataset.loaded)fallback.style.display='flex'},9000);
+ frame.addEventListener('load',()=>{frame.dataset.loaded='1';clearTimeout(timer);fallback.style.display='none'});
+ frame.addEventListener('error',()=>{clearTimeout(timer);fallback.style.display='flex'});
+ el.append(frame,fallback);
+}
+function showChart(s){selected=s;$('chartTitle').textContent=s.name+' 주가 차트';const a=$('openStockChart');if(a)a.href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(s.symbol);chartWidget('stockChart',s.symbol)}
+function renderWatch(){const a=stocks.filter(s=>watch.includes(s.code));$('watch').innerHTML=a.length?a.map(s=>`<div class="stock" data-code="${s.code}"><div><div class="name">${safe(s.name)}</div><div class="code">${s.code} · ${s.market}</div></div><span></span><button class="watch saved" data-watch="${s.code}">★ 삭제</button></div>`).join(''):'<div class="empty">관심 종목을 추가해 보세요.</div>'}
+function toggleWatch(code){watch=watch.includes(code)?watch.filter(x=>x!==code):[...watch,code];try{localStorage.setItem('stockai-watch',JSON.stringify(watch))}catch{}renderStocks();renderWatch();toast(watch.includes(code)?'관심 종목에 저장했습니다.':'관심 종목에서 삭제했습니다.')}
+$('stocks').addEventListener('click',e=>{const w=e.target.closest('[data-watch]');if(w){e.stopPropagation();toggleWatch(w.dataset.watch);return}const row=e.target.closest('[data-code]');if(row){const s=stocks.find(x=>x.code===row.dataset.code);if(s)showChart(s)}});
+$('watch').addEventListener('click',e=>{const w=e.target.closest('[data-watch]');if(w){toggleWatch(w.dataset.watch);return}const row=e.target.closest('[data-code]');if(row){const s=stocks.find(x=>x.code===row.dataset.code);if(s)showChart(s)}});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));market=b.dataset.market;renderStocks()}));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const s=stocks.find(x=>x.code===b.dataset.code);if(s)showChart(s)}));
+function search(){const q=$('query').value.trim().toLowerCase();renderStocks(stocks.filter(s=>(market==='ALL'||s.market===market)&&(s.name.toLowerCase().includes(q)||s.code.includes(q))))}
+$('searchBtn').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+const positive=['호실적','흑자','수주','공급계약','승인','성장','상향','최대 실적','매출 증가','신제품','강세','급등','개선','확대'];
+const negative=['적자','하향','급락','횡령','수사','제재','리콜','감소','매출 부진','실적 부진','파산','우려','약세','하락','유상증자'];
+function sentiment(t){let p=positive.filter(k=>t.includes(k)).length,n=negative.filter(k=>t.includes(k)).length;return p>n?'호재':n>p?'악재':'중립'}
+function ago(s){const d=new Date(s);if(isNaN(d))return '게시 시각 확인 불가';const m=Math.max(0,Math.floor((Date.now()-d)/60000));return m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
+function parseXml(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');return [...doc.querySelectorAll('item')].map(i=>({title:i.querySelector('title')?.textContent||'',link:i.querySelector('link')?.textContent||'',pub:i.querySelector('pubDate')?.textContent||'',source:i.querySelector('source')?.textContent||'뉴스'})).filter(x=>x.title&&x.link)}
+async function timeoutFetch(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{signal:c.signal,cache:'no-store'})}finally{clearTimeout(t)}}
+async function getNews(){
+const rss='https://news.google.com/rss/search?q='+encodeURIComponent('(한국 증시 OR 코스피 OR 코스닥 OR 삼성전자 OR SK하이닉스) when:1d')+'&hl=ko&gl=KR&ceid=KR:ko';
+const attempts=[
+async()=>{const u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);const r=await timeoutFetch(u);if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;return (j.items||[]).map(x=>({title:x.title,link:x.link,pub:x.pubDate,source:x.author||'Google 뉴스'}))},
+async()=>{const u='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);const r=await timeoutFetch(u);if(!r.ok)throw 0;return parseXml(await r.text())},
+async()=>{const u='https://corsproxy.io/?url='+encodeURIComponent(rss);const r=await timeoutFetch(u);if(!r.ok)throw 0;return parseXml(await r.text())}
+];
+for(const fn of attempts){try{const items=await fn();if(items.length)return items}catch(e){}}
+throw new Error('NEWS_UNAVAILABLE')
+}
+function updateBrief(items){let p=0,n=0;items.forEach(x=>{const s=sentiment(x.title);if(s==='호재')p++;if(s==='악재')n++});const v=Math.round(50+(p-n)/Math.max(items.length,1)*50);$('score').textContent=items.length?v+'/100':'판단 보류';$('meter').style.width=v+'%';$('briefText').textContent=items.length?`최근 수집한 뉴스 ${items.length}건 중 키워드 기준 호재 ${p}건, 악재 ${n}건입니다. 단순 제목 분류이므로 기사 본문과 실제 시장 반응을 확인하세요.`:'뉴스 데이터가 없어 분석을 보류합니다.'}
+async function loadNews(){
+$('newsStatus').textContent='연결 중…';
+try{
+let items=await getNews();items=items.sort((a,b)=>new Date(b.pub)-new Date(a.pub));
+const unique=[];const seen=new Set();for(const x of items){if(!seen.has(x.title)){seen.add(x.title);unique.push(x)}}
+const shown=unique.slice(0,15);
+$('news').innerHTML=shown.map(x=>{const s=sentiment(x.title),cls=s==='호재'?'good':s==='악재'?'bad':'neutral';let link='#';try{const u=new URL(x.link);if(u.protocol==='https:')link=u.href}catch{}return `<article class="newsitem"><div class="meta"><span class="tag ${cls}">${s}</span><span>${safe(x.source)}</span><span>${safe(ago(x.pub))}</span></div><a class="headline" href="${link}" target="_blank" rel="noopener">${safe(x.title)} ↗</a></article>`}).join('');
+$('newsStatus').textContent='업데이트 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+$('connectionState').textContent='뉴스 연결됨';$('connectionDetail').textContent='뉴스 수집 성공 · 차트는 TradingView 내장 차트';updateBrief(shown);
+}catch(e){
+$('newsStatus').textContent='외부 피드 연결 실패';
+$('news').innerHTML='<div class="empty">현재 앱에서 뉴스 피드를 불러오지 못했습니다.<br>아래 뉴스 원문 링크는 바로 열 수 있습니다.<br>네트워크나 무료 RSS 중계 서버 상태에 따라 달라질 수 있습니다.</div>';
+$('connectionState').textContent='일부 연결 실패';$('connectionDetail').textContent='뉴스 링크로 직접 확인 가능';updateBrief([]);
+}
+$('refreshTime').textContent='마지막 확인 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+}
+$('date').textContent=new Intl.DateTimeFormat('ko-KR',{dateStyle:'full'}).format(new Date());
+renderStocks();renderWatch();
+chartWidget('indexChart','KRX:KOSPI');
+showChart(stocks[0]);
+loadNews();setInterval(loadNews,5*60*1000);
+</script></body></html>
